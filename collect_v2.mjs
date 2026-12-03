@@ -11,8 +11,16 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const SOCIALDATA_KEY = '6002|5AVYyg0Jn90fUHip030H2tXbPaGiyCLVcD54X8Siadee750d';
-const GEMINI_KEY    = 'AIzaSyDzMxdeiTPkbpkYNQSmCfWLNsjcBYx4qzA';
+const SOCIALDATA_KEY = process.env.SOCIALDATA_API_KEY;
+if (!SOCIALDATA_KEY) {
+  console.error('Error: SOCIALDATA_API_KEY is not set. Export it before running this script (see README and .env.example).');
+  process.exit(1);
+}
+const GEMINI_KEY = process.env.GOOGLE_API_KEY;
+if (!GEMINI_KEY) {
+  console.error('Error: GOOGLE_API_KEY is not set. Export it before running this script (see README and .env.example).');
+  process.exit(1);
+}
 const TARGET_DATES  = new Set(['2026-03-26', '2026-03-27']);
 const MAX_PER_DAY   = 10;
 
