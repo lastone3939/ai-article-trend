@@ -9,7 +9,11 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const GEMINI_KEY = 'AIzaSyDzMxdeiTPkbpkYNQSmCfWLNsjcBYx4qzA';
+const GEMINI_KEY = process.env.GOOGLE_API_KEY;
+if (!GEMINI_KEY) {
+  console.error('Error: GOOGLE_API_KEY is not set. Export it before running this script (see README and .env.example).');
+  process.exit(1);
+}
 const TARGET_DATES = new Set(['2026-03-26', '2026-03-27']);
 
 async function geminiTranslate(articles) {
