@@ -4,7 +4,12 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const KEY = 'AIzaSyDzMxdeiTPkbpkYNQSmCfWLNsjcBYx4qzA';
+const KEY = process.env.GOOGLE_API_KEY;
+if (!KEY) {
+  console.error('Error: GOOGLE_API_KEY is not set. Export GOOGLE_API_KEY before running this script.');
+  process.exit(1);
+}
+
 const TARGET = new Set(['2026-03-26', '2026-03-27']);
 
 const data = JSON.parse(readFileSync(join(__dirname, 'site_data.json'), 'utf-8'));
